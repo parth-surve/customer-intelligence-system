@@ -9,142 +9,111 @@ const ResultCard = ({ result, requestData }) => {
   const isWillBuy = result.prediction === 1;
   const rawProb = typeof result.probability === 'number' ? result.probability : parseFloat(result.probability || 0);
   const confidence = Math.round(rawProb * 100);
-  const circumference = 2 * Math.PI * 44;
-  const strokeDashoffset = circumference - (confidence / 100) * circumference;
 
-  let segment = { title: 'Standard Repeat Customer', badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30' };
+  let segment = { title: 'Standard Repeat Customer', badgeColor: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border-blue-200 dark:border-blue-800' };
   if (isWillBuy && confidence >= 75) {
-    segment = { title: 'High-Value VIP Champion', badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' };
+    segment = { title: 'High-Value VIP Champion', badgeColor: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800' };
   } else if (isWillBuy) {
-    segment = { title: 'Active Repeat Customer', badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30' };
+    segment = { title: 'Active Repeat Customer', badgeColor: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800' };
   } else if (confidence <= 30) {
-    segment = { title: 'High Churn Risk (Inactive)', badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/30' };
+    segment = { title: 'High Churn Risk (Inactive)', badgeColor: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border-rose-200 dark:border-rose-800' };
   } else {
-    segment = { title: 'At-Risk Customer', badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30' };
+    segment = { title: 'At-Risk Customer', badgeColor: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200 dark:border-amber-800' };
   }
 
   return (
     <div className="space-y-6">
-      {/* Primary Result Glass Card */}
-      <div className={`
-        glass-panel rounded-3xl p-6 sm:p-8 border transition-all duration-500 transform animate-in fade-in slide-in-from-bottom-4 relative overflow-hidden
-        ${isWillBuy ? 'border-emerald-500/30 glow-emerald' : 'border-rose-500/30 glow-rose'}
-      `}>
-        {/* Decorative ambient background */}
-        <div className={`absolute -top-16 -right-16 w-48 h-48 rounded-full blur-3xl pointer-events-none ${isWillBuy ? 'bg-emerald-500/20' : 'bg-rose-500/20'}`}></div>
-
-        {/* Offline fallback note */}
+      {/* Primary Result Card */}
+      <div className="saas-card p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+        {/* Offline notice */}
         {result.isOfflineDemo && (
-          <div className="mb-5 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-amber-300 text-xs font-semibold">
+          <div className="px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between text-amber-800 dark:text-amber-300 text-xs">
             <div className="flex items-center gap-2">
-              <Info size={15} className="text-amber-400 shrink-0" />
-              <span>Smart Client Engine Active (Live Preview Mode)</span>
+              <Info size={14} className="text-amber-600 dark:text-amber-400" />
+              <span>Offline Fallback Active (Live Preview Mode)</span>
             </div>
-            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/30">Offline</span>
+            <span className="text-[10px] font-mono font-semibold uppercase">Offline</span>
           </div>
         )}
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-5 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Prediction Intelligence</span>
-            <h4 className="text-xl font-black text-white tracking-tight">Return Likelihood Analysis</h4>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Prediction Intelligence</span>
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">Return Forecast</h4>
           </div>
-          <span className={`px-3 py-1 rounded-full text-xs font-extrabold border ${segment.badgeColor}`}>
+          <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${segment.badgeColor}`}>
             {segment.title}
           </span>
         </div>
 
-        {/* Gauge & Metrics */}
-        <div className="mt-6 flex flex-col md:flex-row items-center gap-8">
-          {/* Glowing Circular Gauge Meter */}
-          <div className="relative flex items-center justify-center shrink-0">
-            <svg className="w-36 h-36 transform -rotate-90">
-              <circle
-                cx="72"
-                cy="72"
-                r="44"
-                className="stroke-slate-900"
-                strokeWidth="10"
-                fill="transparent"
-              />
-              <circle
-                cx="72"
-                cy="72"
-                r="44"
-                className={`transition-all duration-1000 ease-out ${
-                  isWillBuy ? 'stroke-emerald-400' : 'stroke-rose-400'
-                }`}
-                strokeWidth="10"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
-                strokeLinecap="round"
-                fill="transparent"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className={`text-3xl font-black font-mono ${isWillBuy ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {confidence}%
-              </span>
-              <span className="text-[9px] font-extrabold tracking-widest uppercase text-slate-400">Probability</span>
+        {/* Score Readout & Gauge Bar */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              {isWillBuy ? (
+                <div className="p-2 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 size={24} />
+                </div>
+              ) : (
+                <div className="p-2 rounded-lg bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400">
+                  <AlertTriangle size={24} />
+                </div>
+              )}
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  {isWillBuy ? 'Customer Likely to Return' : 'High Churn Risk Detected'}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Model confidence score: <span className="font-semibold text-slate-900 dark:text-slate-100">{confidence}%</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="text-right font-mono font-bold text-2xl text-slate-900 dark:text-white">
+              {confidence}%
             </div>
           </div>
 
-          {/* Details */}
-          <div className="flex-1 text-center md:text-left space-y-3">
-            <div className="flex items-center justify-center md:justify-start gap-2.5">
-              {isWillBuy ? (
-                <CheckCircle2 className="w-7 h-7 text-emerald-400 shrink-0" />
-              ) : (
-                <AlertTriangle className="w-7 h-7 text-rose-400 shrink-0" />
-              )}
-              <h3 className={`text-2xl font-black tracking-tight ${isWillBuy ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {isWillBuy ? 'Customer Likely to Return' : 'High Customer Churn Risk'}
-              </h3>
-            </div>
-
-            <p className="text-slate-300 text-xs leading-relaxed font-medium max-w-md">
-              {isWillBuy
-                ? `Model indicates a high probability (${confidence}%) of repeat purchase based on recent purchase frequency and spending threshold.`
-                : `Model flags this customer profile as unlikely to return (${confidence}% probability). Recommended intervention to prevent loss.`
-              }
-            </p>
-
-            <div className="flex flex-wrap gap-2 justify-center md:justify-start pt-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-semibold">
-                <ShieldCheck size={13} className="text-blue-400" /> High Model Confidence
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-semibold">
-                <Zap size={13} className="text-amber-400" /> Real-time XGBoost
-              </span>
-              <button
-                onClick={() => setShowSHAP(!showSHAP)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold hover:bg-indigo-500/20 transition-colors"
-              >
-                <Layers size={13} /> {showSHAP ? 'Hide Feature SHAP' : 'View Feature SHAP'}
-              </button>
+          {/* Progress Bar */}
+          <div className="space-y-1">
+            <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div 
+                className={`h-full transition-all duration-500 ${isWillBuy ? 'bg-emerald-500' : 'bg-rose-500'}`}
+                style={{ width: `${confidence}%` }}
+              ></div>
             </div>
           </div>
         </div>
 
         {/* Action Suggestion */}
-        <div className="mt-6 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
-          <div className={`p-2 rounded-xl shrink-0 mt-0.5 ${isWillBuy ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'}`}>
-            <ArrowRight size={18} />
+        <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+          <div className="p-1.5 rounded bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+            <ArrowRight size={16} />
           </div>
           <div>
-            <h5 className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">AI Engagement Strategy</h5>
-            <p className="text-xs font-semibold text-slate-200 mt-0.5">
+            <h5 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recommended Action</h5>
+            <p className="text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5">
               {isWillBuy 
-                ? 'Enroll in VIP Loyalty Tier & send early access invitation to upcoming product releases.' 
-                : 'Trigger win-back campaign with automated 15% discount code and recommended product catalog.'
+                ? 'Enroll customer in VIP Loyalty Tier and send exclusive preview offer.' 
+                : 'Trigger automated win-back campaign with a 15% discount code.'
               }
             </p>
           </div>
         </div>
+
+        {/* Feature SHAP toggle */}
+        <div className="flex justify-end pt-1">
+          <button
+            onClick={() => setShowSHAP(!showSHAP)}
+            className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 font-medium"
+          >
+            <Layers size={14} /> {showSHAP ? 'Hide Feature Attribution' : 'View Feature Attribution'}
+          </button>
+        </div>
       </div>
 
-      {/* SHAP Feature Impact Breakdown */}
+      {/* SHAP Breakdown */}
       {showSHAP && requestData && (
         <FeatureImpact requestData={requestData} result={result} />
       )}
