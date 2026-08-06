@@ -1,17 +1,73 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import LandingPage from './pages/LandingPage.jsx';
 import PredictPage from './pages/PredictPage.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import { useSelector } from 'react-redux';
+import { Activity, LayoutDashboard, BrainCircuit, Sparkles } from 'lucide-react';
 
 function App() {
+  const location = useLocation();
+  const { apiStatus } = useSelector((state) => state.predict);
+
+  const getPageTitle = () => {
+    switch (location.pathname) {
+      case '/predict':
+        return 'AI Prediction Studio';
+      default:
+        return 'Dashboard Overview';
+    }
+  };
+
   return (
-    <div className="flex min-h-screen bg-slate-50 w-full overflow-hidden">
+    <div className="flex min-h-screen bg-slate-100/70 text-slate-800 w-full overflow-x-hidden font-sans">
       <Sidebar />
-      <main className="flex-1 md:ml-64 flex flex-col h-screen overflow-y-auto w-full transition-all">
-        <header className="h-20 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center px-8 sticky top-0 z-10 w-full">
-          <h2 className="text-xl font-bold text-slate-800">Workspace</h2>
+      
+      <main className="flex-1 flex flex-col min-h-screen overflow-y-auto w-full transition-all">
+        {/* Sticky Top Bar */}
+        <header className="h-20 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 flex items-center justify-between px-6 sm:px-10 sticky top-0 z-20 w-full shadow-2xs">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">{getPageTitle()}</h2>
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold">
+              <Sparkles size={13} className="text-blue-500" /> Customer Intelligence v1.2
+            </span>
+          </div>
+
+          {/* Header Mobile Navigation & Status */}
+          <div className="flex items-center gap-3">
+            {/* Mobile Nav Links */}
+            <div className="flex md:hidden items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <Link 
+                to="/" 
+                className={`p-2 rounded-lg text-xs font-bold flex items-center gap-1 ${
+                  location.pathname === '/' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-500'
+                }`}
+              >
+                <LayoutDashboard size={15} /> Overview
+              </Link>
+              <Link 
+                to="/predict" 
+                className={`p-2 rounded-lg text-xs font-bold flex items-center gap-1 ${
+                  location.pathname === '/predict' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-500'
+                }`}
+              >
+                <BrainCircuit size={15} /> Predict
+              </Link>
+            </div>
+
+            {/* Engine Status Badge */}
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${
+                apiStatus === 'connected' ? 'bg-emerald-500' : 'bg-amber-500'
+              }`}></span>
+              <span className="text-slate-600 font-bold">
+                {apiStatus === 'connected' ? 'FastAPI Connected' : 'Smart Offline Mode'}
+              </span>
+            </div>
+          </div>
         </header>
-        <div className="p-4 sm:p-8 flex-1 w-full max-w-7xl mx-auto">
+
+        {/* Main Content Area */}
+        <div className="p-4 sm:p-8 md:p-10 flex-1 w-full max-w-7xl mx-auto">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/predict" element={<PredictPage />} />
